@@ -1,0 +1,833 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Jimin Fan Gift Experience</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #100b19;
+  color: white;
+  min-height: 100vh;
+}
+
+header {
+  text-align: center;
+  padding: 22px 15px;
+  background: #21132d;
+  border-bottom: 1px solid #684477;
+}
+
+header h1 {
+  color: #e5a9ff;
+  letter-spacing: 3px;
+  font-size: 25px;
+}
+
+header p {
+  color: #d4c2dc;
+  margin-top: 8px;
+  font-size: 13px;
+}
+
+.hero {
+  text-align: center;
+  padding: 30px 15px;
+}
+
+.hero img {
+  width: 100%;
+  max-width: 330px;
+  height: 390px;
+  object-fit: cover;
+  border-radius: 18px;
+  border: 2px solid #d69cff;
+  box-shadow: 0 0 25px #a94bca55;
+}
+
+.hero h2 {
+  margin-top: 20px;
+  color: #e9b8ff;
+  font-size: 27px;
+}
+
+.hero p {
+  margin: 12px auto;
+  max-width: 480px;
+  color: #d4c7db;
+  line-height: 1.7;
+}
+
+.container {
+  width: 92%;
+  max-width: 480px;
+  margin: 20px auto 40px;
+  padding: 25px;
+  background: #21172a;
+  border: 1px solid #62416e;
+  border-radius: 16px;
+}
+
+.container h2 {
+  text-align: center;
+  color: #e5a9ff;
+  margin-bottom: 22px;
+}
+
+label {
+  display: block;
+  margin: 15px 0 7px;
+  font-size: 14px;
+  color: #eadcf0;
+}
+
+input, select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #745083;
+  background: #130e19;
+  color: white;
+  border-radius: 8px;
+  outline: none;
+  font-size: 15px;
+}
+
+input:focus, select:focus {
+  border-color: #e5a9ff;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 20px;
+  background: linear-gradient(90deg,#a94dce,#e2a1ed);
+  border: none;
+  border-radius: 9px;
+  font-weight: bold;
+  font-size: 16px;
+  color: #190d20;
+  cursor: pointer;
+}
+
+button:hover {
+  opacity: .88;
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  line-height: 1.5;
+}
+
+.checkbox-label input {
+  width: auto;
+  margin-top: 3px;
+}
+
+#wheelSection {
+  text-align: center;
+}
+
+.wheel-wrapper {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 25px auto;
+}
+
+.pointer {
+  font-size: 38px;
+  color: #ffda7b;
+  position: relative;
+  z-index: 5;
+  line-height: 1;
+  margin-bottom: -4px;
+}
+
+#wheel {
+  width: min(310px, 82vw);
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  border: 7px solid #e8b5ff;
+  position: relative;
+  flex-shrink: 0;
+  transition: transform 10s cubic-bezier(0.12, 0.75, 0.12, 1);
+  box-shadow: 0 0 30px #bd6ce799;
+  overflow: hidden;
+  transform: rotate(0deg);
+}
+
+.wheel-label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 28%;
+  margin: 0;
+  padding: 2px;
+  text-align: center;
+  font-weight: bold;
+  color: #ffffff;
+  text-shadow: 1px 1px 3px #16091d;
+  pointer-events: none;
+  transform-origin: center;
+  overflow-wrap: anywhere;
+  line-height: 1.15;
+  z-index: 2;
+}
+
+#wheelMessage {
+  color: #e7b3ff;
+  margin: 20px 0;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+#giftResult {
+  text-align: center;
+  padding: 25px;
+}
+
+#giftResult h2 {
+  color: #f0b8ff;
+}
+
+#giftName {
+  font-size: 23px;
+  color: #ffdc91;
+  margin: 22px 0;
+  font-weight: bold;
+  line-height: 1.5;
+}
+
+.gift-icon {
+  font-size: 55px;
+  margin: 15px 0;
+}
+
+.note {
+  font-size: 12px;
+  color: #bca9c5;
+  text-align: center;
+  line-height: 1.7;
+  margin-top: 18px;
+}
+
+footer {
+  padding: 25px;
+  text-align: center;
+  font-size: 12px;
+  color: #bbaac4;
+  background: #1a1121;
+  line-height: 1.8;
+}
+
+@media(max-width:350px) {
+  .container {
+    padding: 18px;
+  }
+
+  .wheel-label {
+    font-size: 8px !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>JIMIN FAN EXPERIENCE</h1>
+  <p>A little purple moment for Jimin fans 💜</p>
+</header>
+
+<!-- HERO SECTION -->
+
+<section class="hero">
+
+  <img
+    src="https://commons.wikimedia.org/wiki/Special:FilePath/Park_Ji-min_at_an_fansign_on_July_14,_2013.jpg"
+    alt="Jimin of BTS at a fan signing"
+  >
+
+  <h2>Welcome, ARMY! 💜</h2>
+
+  <p>
+    Celebrate your love for Jimin with our independent
+    fan gift shuffle experience. Enter your details,
+    spin the wheel and discover your surprise!
+  </p>
+
+</section>
+
+
+<!-- REGISTRATION -->
+
+<div class="container" id="registration">
+
+  <h2>Fan Registration</h2>
+
+  <form id="fanForm">
+
+    <label for="fanName">Full Name</label>
+
+    <input
+      type="text"
+      id="fanName"
+      placeholder="Enter your full name"
+      maxlength="80"
+      required
+    >
+
+    <label for="fanAge">Age</label>
+
+    <input
+      type="number"
+      id="fanAge"
+      placeholder="Enter your age"
+      min="18"
+      max="120"
+      required
+    >
+
+    <label for="fanCountry">Country</label>
+
+    <input
+      type="text"
+      id="fanCountry"
+      placeholder="Enter your country"
+      maxlength="80"
+      required
+    >
+
+    <label for="fanDuration">
+      How long have you been a Jimin fan?
+    </label>
+
+    <select id="fanDuration" required>
+
+      <option value="">Select your answer</option>
+      <option>Less than 1 year</option>
+      <option>1 - 2 years</option>
+      <option>3 - 4 years</option>
+      <option>5 - 7 years</option>
+      <option>8 - 10 years</option>
+      <option>More than 10 years</option>
+
+    </select>
+
+    <label class="checkbox-label">
+
+      <input type="checkbox" id="consent" required>
+
+      <span>
+        I consent to sharing these details with the
+        independent fan-page organizer by email
+        for my gift inquiry.
+      </span>
+
+    </label>
+
+    <button type="submit">
+      SUBMIT & SPIN THE WHEEL
+    </button>
+
+  </form>
+
+  <p class="note">
+    Independent fan-made experience.
+    Not affiliated with Jimin, BTS, HYBE or BIGHIT MUSIC.
+    Your details are not stored by this webpage.
+  </p>
+
+</div>
+
+
+<!-- GIFT WHEEL -->
+
+<div class="container hidden" id="wheelSection">
+
+  <h2>🎁 Ultimate Fan Gift Shuffle</h2>
+
+  <p>Let's discover your selected prize!</p>
+
+  <div class="wheel-wrapper">
+
+    <div class="pointer">▼</div>
+
+    <div id="wheel">
+      <!-- Gift labels are generated automatically -->
+    </div>
+
+  </div>
+
+  <p id="wheelMessage">
+    Get ready! Your wheel is about to spin.
+  </p>
+
+  <p class="note">
+    These are proposed prize categories.
+    A wheel selection is not confirmation that a prize
+    is available or guaranteed.
+  </p>
+
+</div>
+
+
+<!-- GIFT RESULT -->
+
+<div class="container hidden" id="giftResult">
+
+  <h2>Your Wheel Result 🎉</h2>
+
+  <div class="gift-icon">🎁</div>
+
+  <p>Your selected prize category is:</p>
+
+  <div id="giftName"></div>
+
+  <p>
+    Thank you for celebrating Jimin with us!
+  </p>
+
+  <button id="claimButton">
+    SUBMIT GIFT INQUIRY 💜
+  </button>
+
+  <p class="note">
+    The button prepares an email request.
+    Prize availability and fulfillment must be
+    independently confirmed by the organizer.
+  </p>
+
+</div>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+  <p>Made with 💜 for Jimin fans around the world.</p>
+
+  <p>
+    Independent fan project.
+    Not an official BTS or Jimin website.
+  </p>
+
+  <p>
+    Photograph: Wikimedia Commons.
+    See the original file page for licensing information.
+  </p>
+
+</footer>
+
+
+<script>
+
+// ==================================
+// PRIZE LIST
+// ==================================
+
+const gifts = [
+
+  "Mercedes-Benz G63 AMG",
+
+  "Porsche 911",
+
+  "Range Rover Autobiography",
+
+  "Rolex Daytona Watch",
+
+  "Cartier Diamond Necklace",
+
+  "Hermès Birkin Handbag",
+
+  "$20,000 Cash Prize",
+
+  "$35,000 Cash Prize",
+
+  "$50,000 Cash Prize",
+
+  "$75,000 Cash Prize",
+
+  "$100,000 Cash Prize"
+
+];
+
+
+// ==================================
+// WHEEL COLORS
+// ==================================
+
+const colors = [
+
+  "#792c9e",
+  "#d17bcf",
+  "#48205d",
+  "#a94dce",
+  "#6b347e",
+  "#c45ab4",
+  "#40204f",
+  "#b86bd2",
+  "#65317c",
+  "#dc91df",
+  "#542368"
+
+];
+
+
+// SHORT LABELS FOR THE WHEEL
+
+const shortNames = [
+
+  "Mercedes G63",
+
+  "Porsche 911",
+
+  "Range Rover",
+
+  "Rolex Daytona",
+
+  "Cartier Necklace",
+
+  "Hermès Birkin",
+
+  "$20,000 Cash",
+
+  "$35,000 Cash",
+
+  "$50,000 Cash",
+
+  "$75,000 Cash",
+
+  "$100,000 Cash"
+
+];
+
+
+// ==================================
+// GLOBAL VARIABLES
+// ==================================
+
+let fanDetails = {};
+
+let selectedGift = "";
+
+let spinning = false;
+
+const wheel = document.getElementById("wheel");
+
+const form = document.getElementById("fanForm");
+
+const slice = 360 / gifts.length;
+
+
+// ==================================
+// CREATE WHEEL
+// ==================================
+
+function createWheel() {
+
+  const gradients = gifts.map((gift, index) => {
+
+    const start = index * slice;
+
+    const end = (index + 1) * slice;
+
+    return `${colors[index]} ${start}deg ${end}deg`;
+
+  });
+
+  wheel.style.background =
+    `conic-gradient(${gradients.join(",")})`;
+
+  wheel.innerHTML = "";
+
+  positionLabels();
+
+}
+
+
+// ==================================
+// POSITION ALL LABELS
+// ==================================
+
+function positionLabels() {
+
+  const size = wheel.clientWidth;
+
+  if (!size) return;
+
+  const center = size / 2;
+
+  const radius = size * 0.32;
+
+  const labelWidth = size * 0.28;
+
+  gifts.forEach((gift, index) => {
+
+    const label = document.createElement("span");
+
+    label.className = "wheel-label";
+
+    label.textContent = shortNames[index];
+
+    const angle = (index + 0.5) * slice;
+
+    const radians = angle * Math.PI / 180;
+
+    // Calculate the position of each section's center
+
+    const x = center + radius * Math.sin(radians);
+
+    const y = center - radius * Math.cos(radians);
+
+    label.style.width = `${labelWidth}px`;
+
+    label.style.left = `${x}px`;
+
+    label.style.top = `${y}px`;
+
+    // Keep text upright and readable
+
+    let textAngle = angle;
+
+    if (angle > 90 && angle < 270) {
+
+      textAngle += 180;
+
+    }
+
+    const fontSize = Math.max(
+      8,
+      Math.min(11, size * 0.033)
+    );
+
+    label.style.fontSize = `${fontSize}px`;
+
+    label.style.transform =
+      `translate(-50%, -50%) rotate(${textAngle}deg)`;
+
+    wheel.appendChild(label);
+
+  });
+
+}
+
+
+// ==================================
+// HANDLE SCREEN RESIZING
+// ==================================
+
+window.addEventListener("resize", function() {
+
+  if (!document.getElementById("wheelSection")
+      .classList.contains("hidden")) {
+
+    positionLabels();
+
+  }
+
+});
+
+
+// ==================================
+// REGISTRATION AND SPIN
+// ==================================
+
+form.addEventListener("submit", function(event) {
+
+  event.preventDefault();
+
+  if (spinning) return;
+
+  if (!form.reportValidity()) return;
+
+  if (!document.getElementById("consent").checked) {
+    return;
+  }
+
+  // SAVE REGISTRATION DETAILS
+
+  fanDetails = {
+
+    name: document.getElementById("fanName")
+      .value.trim(),
+
+    age: document.getElementById("fanAge")
+      .value,
+
+    country: document.getElementById("fanCountry")
+      .value.trim(),
+
+    duration: document.getElementById("fanDuration")
+      .value
+
+  };
+
+
+  // HIDE REGISTRATION
+
+  document.getElementById("registration")
+    .classList.add("hidden");
+
+
+  // SHOW WHEEL
+
+  document.getElementById("wheelSection")
+    .classList.remove("hidden");
+
+
+  // CREATE WHEEL AFTER IT BECOMES VISIBLE
+
+  createWheel();
+
+
+  // PREVENT MULTIPLE SPINS
+
+  spinning = true;
+
+
+  // RANDOMLY SELECT ONE CATEGORY
+
+  const selectedIndex = Math.floor(
+    Math.random() * gifts.length
+  );
+
+  selectedGift = gifts[selectedIndex];
+
+
+  // CALCULATE EXACT CENTER OF SELECTED SECTION
+
+  const selectedCenter =
+    (selectedIndex + 0.5) * slice;
+
+
+  // EIGHT COMPLETE ROTATIONS PLUS FINAL ALIGNMENT
+
+  const finalRotation =
+    (360 * 8) + (360 - selectedCenter);
+
+
+  // RESET WHEEL POSITION
+
+  wheel.style.transition = "none";
+
+  wheel.style.transform = "rotate(0deg)";
+
+  void wheel.offsetWidth;
+
+
+  // START SMOOTH 10-SECOND SPIN
+
+  wheel.style.transition =
+    "transform 10s cubic-bezier(0.12, 0.75, 0.12, 1)";
+
+  wheel.style.transform =
+    `rotate(${finalRotation}deg)`;
+
+
+  document.getElementById("wheelMessage").textContent =
+    "The wheel is spinning... Good luck! 💜";
+
+
+  // DISPLAY RESULT AFTER 10 SECONDS
+
+  setTimeout(function() {
+
+    document.getElementById("wheelSection")
+      .classList.add("hidden");
+
+    document.getElementById("giftResult")
+      .classList.remove("hidden");
+
+    document.getElementById("giftName")
+      .textContent = selectedGift;
+
+    spinning = false;
+
+  }, 10000);
+
+});
+
+
+// ==================================
+// EMAIL CLAIM FUNCTION
+// ==================================
+
+document.getElementById("claimButton")
+.addEventListener("click", function() {
+
+  const subject =
+    "Jimin Fan Gift Inquiry";
+
+  const body = `
+
+Hello,
+
+I would like to submit an inquiry regarding
+my selected fan gift category.
+
+FAN REGISTRATION DETAILS
+
+Full Name: ${fanDetails.name}
+
+Age: ${fanDetails.age}
+
+Country: ${fanDetails.country}
+
+Fan Duration: ${fanDetails.duration}
+
+
+SELECTED GIFT CATEGORY
+
+${selectedGift}
+
+
+Please confirm the availability and official
+fulfillment terms for this prize category.
+
+Thank you.
+
+`;
+
+
+  const email = "infoaturban@gmail.com";
+
+
+  const mailto =
+    "mailto:" + email +
+    "?subject=" + encodeURIComponent(subject) +
+    "&body=" + encodeURIComponent(body);
+
+
+  // OPEN VISITOR'S EMAIL APPLICATION
+
+  window.location.href = mailto;
+
+});
+
+</script>
+
+</body>
+</html>
